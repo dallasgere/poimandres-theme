@@ -6,8 +6,8 @@ Faithful [Zed](https://zed.dev) port of [drcmda/poimandres-theme](https://github
 
 - **Poimandres** — Unbordered (`#1b1e28` seamless)
 - **Poimandres Bordered** — Bordered (`#161922` shell → `#1b1e28` editor)
-- **Poimandres Storm** — Unbordered (`#252b37` seamless)
-- **Poimandres Storm Bordered** — Bordered (`#1f2530` shell → `#252b37` editor)
+- **Poimandres Storm** — Unbordered (`#202430` seamless, lifted readability)
+- **Poimandres Storm Bordered** — Bordered (`#1b1e28` shell → `#202430` editor, lifted readability)
 
 ## Install locally
 

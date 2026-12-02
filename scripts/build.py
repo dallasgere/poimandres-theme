@@ -3,8 +3,9 @@
 
 Usage: python3 scripts/build.py
 
-Faithful to drcmda/poimandres-theme (using alpha-composited official colors over #1b1e28 / #252b37),
-with harmonized Poimandres git colors + 65%-blended gutter bars, clean file selector highlight,
+Faithful to drcmda/poimandres-theme with toned-down non-glaring whites (#cbd7e4),
+muted file-explorer text (#959cbe / #a2a9ca), max-readability Storm (#202430 editor / #1b1e28 shell),
+harmonized Poimandres git colors + crisp gutter bars, clean file selector highlight,
 and a pure white (#ffffff) primary cursor.
 """
 
@@ -30,18 +31,48 @@ def tok(color, style="normal", weight=400):
     return {"color": color, "font_style": style, "font_weight": weight}
 
 
-# Official Poimandres palette (drcmda/poimandres-theme).
-POI = {
-    "mint": "#5de4c7",
-    "teal": "#5fb3a1",
-    "light_blue": "#add7ff",
-    "cyan": "#89ddff",
-    "steel": "#91b4d5",
-    "blue_gray": "#a6accd",
-    "pink": "#d0679d",
-    "yellow": "#e6dfa4",       # #fffac2 eased slightly
-    "white": "#d4e0ec",        # #e4f0fb eased slightly so white doesn't glare
-    "comment": "#767c9d",
+# Poimandres palettes tuned for readability (matching poimandres-custom-theme for VS Code).
+PALETTES = {
+    "default": {
+        "mint": "#5de4c7",
+        "mint_flow_alpha": 0xc0 / 255,
+        "teal": "#5fb3a1",
+        "light_blue": "#add7ff",
+        "cyan": "#89ddff",
+        "steel": "#91b4d5",
+        "blue_gray": "#a6accd",
+        "type_col": None,           # alpha-composited #a6accd at 0xc0 over editor bg
+        "pink": "#d0679d",
+        "yellow": "#e6dfa4",        # #fffac2 eased slightly
+        "white": "#cbd7e4",         # #e4f0fb toned down so white doesn't glare
+        "call_alpha": 0xd0 / 255,
+        "comment": "#767c9d",
+        "comment_syntax": None,     # alpha-composited #767c9d at 0xb0 over editor bg
+        "ui_text": "#959cbe",       # muted file explorer / UI text
+        "ui_muted": "#767c9d",
+        "ui_disabled": "#505670",
+        "line_number": "#565d78",
+    },
+    "storm": {
+        "mint": "#5de4c7",
+        "mint_flow_alpha": 0xe0 / 255,
+        "teal": "#68c4b0",
+        "light_blue": "#add7ff",
+        "cyan": "#89ddff",
+        "steel": "#9bc0e3",
+        "blue_gray": "#b0b7d8",
+        "type_col": "#9ca4c7",
+        "pink": "#e075ac",
+        "yellow": "#e6dfa4",
+        "white": "#d4e0ec",         # lifted slightly on #202430 for crisp readability
+        "call_alpha": 0xe6 / 255,
+        "comment": "#858cae",
+        "comment_syntax": "#7f86a8",
+        "ui_text": "#a2a9ca",       # brightened slightly for Storm file explorer
+        "ui_muted": "#878eb0",
+        "ui_disabled": "#565d78",
+        "line_number": "#636b88",
+    },
 }
 
 GIT = {
@@ -58,89 +89,89 @@ GIT = {
 BASES = {
     "default": {
         "label": "Poimandres",
+        "palette": "default",
         "editor": "#1b1e28",
         "shell_bordered": "#161922",
-        "elevated": "#232736",
+        "elevated": "#222634",
         "line": "#232737",
         "selection": "#30364d",
-        "border": "#2a2f40",
+        "border": "#252938",
         "border_variant": "#222634",
         "wrap": "#252938",
         "wrap_active": "#343a4f",
-        "invisible": "#383e54",
-        "indent": "#242836",
-        "indent_active": "#363c52",
+        "indent": "#262a39",
+        "indent_active": "#3c425a",
     },
     "storm": {
         "label": "Poimandres Storm",
-        "editor": "#252b37",
-        "shell_bordered": "#1f2530",
-        "elevated": "#2e3545",
-        "line": "#2e3546",
-        "selection": "#3a4259",
-        "border": "#363e50",
-        "border_variant": "#2c3342",
-        "wrap": "#2f3747",
-        "wrap_active": "#3f495e",
-        "invisible": "#424c63",
-        "indent": "#2e3645",
-        "indent_active": "#424c63",
+        "palette": "storm",
+        "editor": "#202430",
+        "shell_bordered": "#1b1e28",
+        "elevated": "#272c3b",
+        "line": "#282d3c",
+        "selection": "#343d56",
+        "border": "#2d3346",
+        "border_variant": "#272c3d",
+        "wrap": "#2b3042",
+        "wrap_active": "#3d455e",
+        "indent": "#2b3042",
+        "indent_active": "#454d69",
     },
 }
 
 
-def build_syntax(editor_bg):
+def build_syntax(editor_bg, pal):
     # Official Poimandres alpha-composited token colors over the variant's editor bg.
-    comment = blend(POI["comment"], 0xb0 / 255, editor_bg)
-    mint_flow = blend(POI["mint"], 0xc0 / 255, editor_bg)
-    type_col = blend(POI["blue_gray"], 0xc0 / 255, editor_bg)
-    call_col = blend("#e4f0fb", 0xd0 / 255, editor_bg)
+    comment = pal["comment_syntax"] or blend(pal["comment"], 0xb0 / 255, editor_bg)
+    mint_flow = blend(pal["mint"], pal["mint_flow_alpha"], editor_bg)
+    type_col = pal["type_col"] or blend(pal["blue_gray"], 0xc0 / 255, editor_bg)
+    call_col = blend(pal["white"], pal["call_alpha"], editor_bg)
 
     groups = [
         (tok(comment, "italic", 400), ("comment", "comment.doc")),
         (tok(comment, "normal", 400), ("hint", "predictive")),
         # Mint: strings, numbers, booleans, `this`, diff plus
-        (tok(POI["mint"]), (
+        (tok(pal["mint"]), (
             "string", "string.doc", "string.special", "text.literal", "link_text",
             "number", "boolean", "variable.special", "diff.plus",
         )),
-        # Alpha-composited mint (#5de4c7c0): control-flow keywords (return, await, import, export, async)
+        # Alpha-composited mint: control-flow keywords (return, await, import, export, async)
         (tok(mint_flow), (
             "keyword.return", "keyword.coroutine", "keyword.import",
             "keyword.export", "keyword.modifier", "keyword.control",
         )),
         # Teal-mint: attributes, regex, escapes
-        (tok(POI["teal"]), (
+        (tok(pal["teal"]), (
             "attribute", "string.regex", "string.escape", "selector", "selector.pseudo",
         )),
         # Light sky blue: function definitions, constants, tags, JSON keys
-        (tok(POI["light_blue"]), (
+        (tok(pal["light_blue"]), (
             "function", "function.definition", "function.method", "function.builtin",
             "constant", "property.json_key", "tag", "tag.doctype", "title", "link_uri",
         )),
-        # Alpha-composited #e4f0fbd0: function & method calls
+        # Softened white: function & method calls
         (tok(call_col), ("function.call", "function.method.call")),
         # Steel blue: storage/type keywords, operators, constructors, namespaces
-        (tok(POI["steel"]), (
+        (tok(pal["steel"]), (
             "keyword.storage", "keyword.type", "keyword.function", "keyword.operator",
             "keyword.directive", "preproc", "operator", "constructor", "namespace",
             "enum", "string.special.symbol",
         )),
-        # Alpha-composited #a6accdc0: types
+        # Muted blue-gray: types
         (tok(type_col), ("type", "type.builtin", "type.interface", "type.parameter")),
-        # Muted blue-gray: general keywords & punctuation
-        (tok(POI["blue_gray"]), (
+        # Blue-gray: general keywords & punctuation
+        (tok(pal["blue_gray"]), (
             "keyword", "keyword.conditional", "keyword.repeat",
             "punctuation", "punctuation.bracket", "punctuation.delimiter",
             "punctuation.list_marker", "punctuation.markup", "punctuation.special",
         )),
         # Berry pink: exceptions (try/catch/throw), null/undefined, diff minus
-        (tok(POI["pink"]), (
+        (tok(pal["pink"]), (
             "keyword.exception", "constant.builtin", "function.special",
             "diff.minus", "variant",
         )),
-        # Soft ice white: variables, parameters, properties
-        (tok(POI["white"]), (
+        # Dimmed ice white: variables, parameters, properties
+        (tok(pal["white"]), (
             "variable", "variable.parameter", "variable.member", "property",
             "label", "embedded", "emphasis", "emphasis.strong", "primary",
         )),
@@ -178,14 +209,15 @@ def visible_invisible(fg, selection, editor_bg):
 
 
 def build_style(base, bordered):
+    pal = PALETTES[base["palette"]]
     editor_bg = base["editor"]
     shell_bg = base["shell_bordered"] if bordered else editor_bg
     elevated = base["elevated"]
     border = base["border"] if bordered else TRANSPARENT
     border_variant = base["border_variant"] if bordered else TRANSPARENT
 
-    hover = blend(POI["white"], 0.06, shell_bg)
-    selected = blend(POI["white"], 0.11, shell_bg)
+    hover = blend(pal["white"], 0.06, shell_bg)
+    selected = blend(pal["white"], 0.11, shell_bg)
 
     g_add = blend(GIT["gutter_added"], GIT_DIM, editor_bg)
     g_mod = blend(GIT["gutter_modified"], GIT_DIM, editor_bg)
@@ -208,22 +240,22 @@ def build_style(base, bordered):
         "element.active": selected,
         "element.selected": selected,
         "element.disabled": elevated,
-        "drop_target.background": POI["mint"] + "2b",
+        "drop_target.background": pal["mint"] + "2b",
         "ghost_element.background": TRANSPARENT,
         "ghost_element.hover": hover,
         "ghost_element.active": selected,
         "ghost_element.selected": selected,
         "ghost_element.disabled": TRANSPARENT,
-        "text": POI["blue_gray"],
-        "text.muted": POI["comment"],
-        "text.placeholder": POI["comment"],
-        "text.disabled": "#505670",
-        "text.accent": POI["mint"],
-        "icon": POI["blue_gray"],
-        "icon.muted": POI["comment"],
-        "icon.disabled": "#505670",
-        "icon.placeholder": POI["comment"],
-        "icon.accent": POI["mint"],
+        "text": pal["ui_text"],
+        "text.muted": pal["ui_muted"],
+        "text.placeholder": pal["ui_muted"],
+        "text.disabled": pal["ui_disabled"],
+        "text.accent": pal["mint"],
+        "icon": pal["ui_text"],
+        "icon.muted": pal["ui_muted"],
+        "icon.disabled": pal["ui_disabled"],
+        "icon.placeholder": pal["ui_muted"],
+        "icon.accent": pal["mint"],
         "status_bar.background": shell_bg,
         "title_bar.background": shell_bg,
         "title_bar.inactive_background": shell_bg,
@@ -250,16 +282,16 @@ def build_style(base, bordered):
         "minimap.thumb.hover_background": "#767c9d50",
         "minimap.thumb.active_background": "#767c9d75",
         "minimap.thumb.border": TRANSPARENT,
-        "editor.foreground": POI["blue_gray"],
+        "editor.foreground": pal["blue_gray"],
         "editor.background": editor_bg,
         "editor.gutter.background": editor_bg,
-        "editor.subheader.background": subheader_bg(editor_bg, POI["white"]),
+        "editor.subheader.background": subheader_bg(editor_bg, pal["white"]),
         "editor.active_line.background": base["line"],
         "editor.highlighted_line.background": base["line"],
-        "editor.line_number": "#565d78",
-        "editor.active_line_number": POI["white"],
-        "editor.hover_line_number": POI["white"],
-        "editor.invisible": visible_invisible(POI["white"], base["selection"], editor_bg),
+        "editor.line_number": pal["line_number"],
+        "editor.active_line_number": pal["white"],
+        "editor.hover_line_number": pal["white"],
+        "editor.invisible": visible_invisible(pal["white"], base["selection"], editor_bg),
         "editor.wrap_guide": base["wrap"],
         "editor.active_wrap_guide": base["wrap_active"],
         "editor.indent_guide": base["indent"],
@@ -267,35 +299,35 @@ def build_style(base, bordered):
         "editor.document_highlight.read_background": "#717cb428",
         "editor.document_highlight.write_background": "#717cb43d",
         "editor.document_highlight.bracket_background": "#5de4c722",
-        "link_text.hover": POI["cyan"],
+        "link_text.hover": pal["cyan"],
         "terminal.background": editor_bg,
-        "terminal.foreground": POI["white"],
+        "terminal.foreground": pal["white"],
         "terminal.ansi.background": editor_bg,
         "terminal.bright_foreground": "#e4f0fb",
-        "terminal.dim_foreground": POI["comment"],
+        "terminal.dim_foreground": pal["comment"],
         "terminal.ansi.black": "#1b1e28",
         "terminal.ansi.bright_black": "#767c9d",
-        "terminal.ansi.red": POI["pink"],
+        "terminal.ansi.red": pal["pink"],
         "terminal.ansi.bright_red": "#e37cb0",
-        "terminal.ansi.green": POI["mint"],
+        "terminal.ansi.green": pal["mint"],
         "terminal.ansi.bright_green": "#7ef0d8",
-        "terminal.ansi.yellow": POI["yellow"],
+        "terminal.ansi.yellow": pal["yellow"],
         "terminal.ansi.bright_yellow": "#fffac2",
-        "terminal.ansi.blue": POI["cyan"],
-        "terminal.ansi.bright_blue": POI["light_blue"],
+        "terminal.ansi.blue": pal["cyan"],
+        "terminal.ansi.bright_blue": pal["light_blue"],
         "terminal.ansi.magenta": "#fcc5e9",
         "terminal.ansi.bright_magenta": "#ffd9f2",
-        "terminal.ansi.cyan": POI["cyan"],
-        "terminal.ansi.bright_cyan": POI["light_blue"],
-        "terminal.ansi.white": POI["white"],
+        "terminal.ansi.cyan": pal["cyan"],
+        "terminal.ansi.bright_cyan": pal["light_blue"],
+        "terminal.ansi.white": pal["white"],
         "terminal.ansi.bright_white": "#e4f0fb",
         **{
             f"{name}{suffix}": c + (a or "")
             for name, c in {
-                "error": POI["pink"],
-                "warning": POI["yellow"],
-                "info": POI["cyan"],
-                "hint": POI["comment"],
+                "error": pal["pink"],
+                "warning": pal["yellow"],
+                "info": pal["cyan"],
+                "hint": pal["comment"],
                 "success": GIT["added"],
                 "created": GIT["added"],
                 "modified": GIT["modified"],
@@ -303,9 +335,9 @@ def build_style(base, bordered):
                 "renamed": GIT["added"],
                 "conflict": GIT["conflict"],
                 "ignored": GIT["ignored"],
-                "hidden": "#505670",
-                "unreachable": POI["comment"],
-                "predictive": POI["comment"],
+                "hidden": pal["ui_disabled"],
+                "unreachable": pal["comment"],
+                "predictive": pal["comment"],
             }.items()
             for suffix, a in (("", None), (".background", "2e"), (".border", "66"))
         },
@@ -319,14 +351,14 @@ def build_style(base, bordered):
         "version_control.word_added": g_add + "5c",
         "version_control.word_deleted": g_del + "5c",
         "players": [
-            {"cursor": "#ffffff", "background": POI["mint"], "selection": base["selection"]},
-            {"cursor": POI["cyan"], "background": POI["cyan"], "selection": POI["cyan"] + "3d"},
-            {"cursor": POI["light_blue"], "background": POI["light_blue"], "selection": POI["light_blue"] + "3d"},
-            {"cursor": POI["yellow"], "background": POI["yellow"], "selection": POI["yellow"] + "3d"},
-            {"cursor": POI["pink"], "background": POI["pink"], "selection": POI["pink"] + "3d"},
+            {"cursor": "#ffffff", "background": pal["mint"], "selection": base["selection"]},
+            {"cursor": pal["cyan"], "background": pal["cyan"], "selection": pal["cyan"] + "3d"},
+            {"cursor": pal["light_blue"], "background": pal["light_blue"], "selection": pal["light_blue"] + "3d"},
+            {"cursor": pal["yellow"], "background": pal["yellow"], "selection": pal["yellow"] + "3d"},
+            {"cursor": pal["pink"], "background": pal["pink"], "selection": pal["pink"] + "3d"},
         ],
-        "accents": [POI["mint"], POI["cyan"], POI["light_blue"], POI["yellow"], POI["pink"], POI["steel"]],
-        "syntax": build_syntax(editor_bg),
+        "accents": [pal["mint"], pal["cyan"], pal["light_blue"], pal["yellow"], pal["pink"], pal["steel"]],
+        "syntax": build_syntax(editor_bg, pal),
     }
 
 
