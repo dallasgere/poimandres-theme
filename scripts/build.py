@@ -3,7 +3,7 @@
 
 Usage: python3 scripts/build.py
 
-Faithful to drcmda/poimandres-theme with toned-down non-glaring whites (#cbd7e4),
+Faithful to drcmda/poimandres-theme with original crisp #e4f0fb whites,
 muted file-explorer text (#959cbe / #a2a9ca), max-readability Storm (#202430 editor / #1b1e28 shell),
 harmonized Poimandres git colors + crisp gutter bars, clean file selector highlight,
 and a pure white (#ffffff) primary cursor.
@@ -44,7 +44,7 @@ PALETTES = {
         "type_col": None,           # alpha-composited #a6accd at 0xc0 over editor bg
         "pink": "#d0679d",
         "yellow": "#e6dfa4",        # #fffac2 eased slightly
-        "white": "#cbd7e4",         # #e4f0fb toned down so white doesn't glare
+        "white": "#e4f0fb",         # original Poimandres crisp white
         "call_alpha": 0xd0 / 255,
         "comment": "#767c9d",
         "comment_syntax": None,     # alpha-composited #767c9d at 0xb0 over editor bg
@@ -64,7 +64,7 @@ PALETTES = {
         "type_col": "#9ca4c7",
         "pink": "#e075ac",
         "yellow": "#e6dfa4",
-        "white": "#d4e0ec",         # lifted slightly on #202430 for crisp readability
+        "white": "#e4f0fb",         # original Poimandres crisp white
         "call_alpha": 0xe6 / 255,
         "comment": "#858cae",
         "comment_syntax": "#7f86a8",
