@@ -262,7 +262,7 @@ def build_style(base, bordered):
         "toolbar.background": editor_bg,
         "tab_bar.background": shell_bg,
         "tab.inactive_background": shell_bg,
-        "tab.active_background": editor_bg if bordered else elevated,
+        "tab.active_background": elevated,
         "search.match_background": "#5de4c726",
         "search.active_match_background": "#5de4c74d",
         "panel.background": shell_bg,
