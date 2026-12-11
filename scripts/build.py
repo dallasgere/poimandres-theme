@@ -128,7 +128,7 @@ def build_syntax(editor_bg, pal):
     call_col = blend(pal["white"], pal["call_alpha"], editor_bg)
 
     groups = [
-        (tok(comment, "italic", 400), ("comment", "comment.doc")),
+        (tok(comment, "normal", 400), ("comment", "comment.doc")),
         (tok(comment, "normal", 400), ("hint", "predictive")),
         # Mint: strings, numbers, booleans, `this`, diff plus
         (tok(pal["mint"]), (

@@ -201,12 +201,12 @@
           },
           "comment": {
             "color": "#5a5f79",
-            "font_style": "italic",
+            "font_style": "normal",
             "font_weight": 400
           },
           "comment.doc": {
             "color": "#5a5f79",
-            "font_style": "italic",
+            "font_style": "normal",
             "font_weight": 400
           },
           "constant": {
@@ -760,12 +760,12 @@
           },
           "comment": {
             "color": "#5a5f79",
-            "font_style": "italic",
+            "font_style": "normal",
             "font_weight": 400
           },
           "comment.doc": {
             "color": "#5a5f79",
-            "font_style": "italic",
+            "font_style": "normal",
             "font_weight": 400
           },
           "constant": {
@@ -1319,12 +1319,12 @@
           },
           "comment": {
             "color": "#7f86a8",
-            "font_style": "italic",
+            "font_style": "normal",
             "font_weight": 400
           },
           "comment.doc": {
             "color": "#7f86a8",
-            "font_style": "italic",
+            "font_style": "normal",
             "font_weight": 400
           },
           "constant": {
@@ -1878,12 +1878,12 @@
           },
           "comment": {
             "color": "#7f86a8",
-            "font_style": "italic",
+            "font_style": "normal",
             "font_weight": 400
           },
           "comment.doc": {
             "color": "#7f86a8",
-            "font_style": "italic",
+            "font_style": "normal",
             "font_weight": 400
           },
           "constant": {
